@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7ef">
+  <meta name="description" content="Compra frutas y verduras frescas con MaxiFruver Express.">
+  <title>MaxiFruver Express | Fresco y cerca de ti</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="MaxiFruver Express, inicio"><span class="brand-icon" aria-hidden="true">✿</span><span>MaxiFruver <b>Express</b><small>FRESCO Y CERCA DE TI</small></span></a>
+    <nav class="main-nav" aria-label="Navegación principal"><a href="#catalogo">Mercado</a><a href="#como-funciona">Cómo funciona</a><button class="nav-track" id="openTracking">Seguir pedido</button></nav>
+    <button class="cart-button" id="openCart" aria-label="Abrir carrito, 0 productos"><span aria-hidden="true">🛒</span><span>Mi carrito</span><b id="cartCount">0</b></button>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" id="inicio" aria-labelledby="heroTitle">
+      <div class="hero-copy"><p class="eyebrow"><span aria-hidden="true">✦</span> Del campo a tu mesa</p><h1 id="heroTitle">Lo fresco que<br>te hace <em>bien.</em></h1><p class="hero-intro">Frutas y verduras seleccionadas con cariño, para que disfrutes lo mejor todos los días.</p><a class="button button-primary" href="#catalogo">Explorar productos <span aria-hidden="true">→</span></a><div class="hero-promise"><span aria-hidden="true">✓</span> Frescura seleccionada <i></i> Compra fácil y segura</div></div>
+      <div class="hero-art" aria-label="Canasta ilustrada de frutas y verduras frescas"><div class="sun"></div><span class="produce p1" aria-hidden="true">🥑</span><span class="produce p2" aria-hidden="true">🍊</span><span class="produce p3" aria-hidden="true">🥕</span><span class="produce p4" aria-hidden="true">🍋</span><span class="produce p5" aria-hidden="true">🥬</span><span class="produce p6" aria-hidden="true">🍎</span><div class="basket"></div><div class="art-caption">FRESCO CADA DÍA <span>✿</span></div></div>
+      <div class="hero-index">01 <span></span> 03</div>
+    </section>
+
+    <section class="benefits" id="como-funciona" aria-label="Beneficios"><div><span class="benefit-icon">🌿</span><p><b>Selección fresca</b><small>Productos para tu día a día</small></p></div><div><span class="benefit-icon">🧺</span><p><b>Compra sencilla</b><small>Arma tu mercado en minutos</small></p></div><div><span class="benefit-icon">🚲</span><p><b>A tu manera</b><small>Solicita entrega o recogida</small></p></div></section>
+
+    <section class="catalog section-wrap" id="catalogo" aria-labelledby="catalogTitle">
+      <div class="section-heading"><div><p class="eyebrow">NUESTRO MERCADO</p><h2 id="catalogTitle">Frescura para elegir</h2><p>Encuentra tus favoritos y llévalos a tu carrito.</p></div><div class="search-wrap"><label class="sr-only" for="searchInput">Buscar productos</label><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="¿Qué se te antoja?" autocomplete="off"></div></div>
+      <div class="filters" role="group" aria-label="Filtrar productos por categoría"><button class="filter active" data-category="Todos" aria-pressed="true">Todo el mercado</button><button class="filter" data-category="Frutas" aria-pressed="false">🍊 Frutas</button><button class="filter" data-category="Verduras" aria-pressed="false">🥬 Verduras</button><button class="filter" data-category="Ofertas" aria-pressed="false">✦ Ofertas</button></div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div><p class="empty-state hidden" id="emptyState">No encontramos productos con esa búsqueda. Prueba con otro nombre.</p>
+    </section>
+
+    <section class="how section-wrap"><div><p class="eyebrow">ASÍ DE FÁCIL</p><h2>Tu mercado,<br><em>en tres pasos.</em></h2></div><ol><li><b>01</b><span><strong>Elige lo que te gusta</strong><small>Explora el mercado y agrega tus productos.</small></span></li><li><b>02</b><span><strong>Prepara tu pedido</strong><small>Revisa el carrito y dinos cómo lo recibes.</small></span></li><li><b>03</b><span><strong>¡Listo para disfrutar!</strong><small>Guarda tu número para consultar el estado.</small></span></li></ol></section>
+  </main>
+
+  <footer class="site-footer"><a class="brand brand-light" href="#inicio"><span class="brand-icon">✿</span><span>MaxiFruver <b>Express</b><small>FRESCO Y CERCA DE TI</small></span></a><p>Productos frescos para compartir todos los días.</p><span>© 2026 MaxiFruver Express</span></footer>
+
+  <div class="overlay hidden" id="overlay"></div>
+  <aside class="cart-panel" id="cartPanel" aria-labelledby="cartTitle" aria-hidden="true"><div class="panel-head"><div><p class="eyebrow">TU SELECCIÓN</p><h2 id="cartTitle">Mi carrito <span id="cartHeadingCount">(0)</span></h2></div><button class="icon-button" data-close aria-label="Cerrar carrito">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-empty" id="cartEmpty"><span>🧺</span><h3>Tu carrito está esperando</h3><p>Agrega tus productos frescos favoritos.</p><button class="button button-primary" id="continueShopping">Seguir comprando</button></div><div class="cart-summary hidden" id="cartSummary"><div class="subtotal"><span>Subtotal estimado</span><b id="subtotalValue">$0</b></div><p class="fine-print">El subtotal no incluye costos de entrega.</p><button class="button button-primary full" id="checkoutButton">Continuar con mi pedido <span>→</span></button></div></aside>
+
+  <section class="modal hidden" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle"><div class="modal-head"><div><p class="eyebrow">UN PASO MÁS</p><h2 id="checkoutTitle">¿Cómo recibes tu pedido?</h2></div><button class="icon-button" data-close aria-label="Cerrar formulario">×</button></div><form id="checkoutForm"><div class="field"><label for="customerName">Nombre</label><input id="customerName" name="customerName" autocomplete="name" required></div><div class="field"><label for="customerPhone">Teléfono de contacto</label><input id="customerPhone" name="customerPhone" type="tel" autocomplete="tel" required></div><fieldset class="delivery-options"><legend>Modalidad</legend><label><input type="radio" name="delivery" value="Entrega a domicilio" checked> <span>🚲 Entrega a domicilio</span></label><label><input type="radio" name="delivery" value="Recogida en tienda"> <span>🏪 Recogida en tienda</span></label></fieldset><div class="field" id="addressField"><label for="address">Dirección de entrega</label><input id="address" name="address" autocomplete="street-address" placeholder="Calle, carrera, número y barrio"></div><p class="form-note">Esta demostración no procesa pagos ni envía el pedido al negocio.</p><button class="button button-primary full" type="submit">Revisar y confirmar pedido <span>→</span></button></form></section>
+
+  <section class="modal confirmation-modal hidden" id="confirmationModal" role="dialog" aria-modal="true" aria-labelledby="confirmationTitle"><button class="icon-button modal-close" data-close aria-label="Cerrar confirmación">×</button><div class="confirmation-icon">✓</div><p class="eyebrow">PEDIDO REGISTRADO EN ESTA DEMO</p><h2 id="confirmationTitle">¡Gracias por tu compra!</h2><p>Tu número de pedido es</p><strong class="order-number" id="orderNumber"></strong><p class="confirmation-note">Guárdalo para consultar el estado. Esta versión de muestra no envía pedidos reales.</p><button class="button button-primary full" id="trackNewOrder">Consultar este pedido</button></section>
+
+  <section class="modal hidden" id="trackingModal" role="dialog" aria-modal="true" aria-labelledby="trackingTitle"><div class="modal-head"><div><p class="eyebrow">SEGUIMIENTO</p><h2 id="trackingTitle">Consulta tu pedido</h2></div><button class="icon-button" data-close aria-label="Cerrar consulta">×</button></div><form id="trackingForm"><div class="field"><label for="trackingNumber">Número de pedido</label><input id="trackingNumber" required placeholder="Ej. MF-4821"></div><div class="field"><label for="trackingPhone">Teléfono de contacto</label><input id="trackingPhone" type="tel" required placeholder="El mismo del pedido"></div><button class="button button-primary full" type="submit">Consultar estado</button><p class="tracking-result" id="trackingResult" role="status"></p></form></section>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
+

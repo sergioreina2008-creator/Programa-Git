@@ -1,0 +1,12 @@
+MAXIFRUVER EXPRESS — DISEÑO FRONT-END
+
+Contenido
+- index.html: estructura semántica y vistas.
+- styles.css: presentación adaptable para móvil, tableta y escritorio.
+- app.js: filtros, búsqueda, carrito, formulario de pedido y seguimiento de demostración.
+
+Cómo abrir
+Abra index.html en un navegador moderno. No requiere instalación ni conexión a un servidor.
+
+Alcance de esta evidencia
+El catálogo usa productos y precios de ejemplo. El carrito, la confirmación y el seguimiento funcionan localmente en el navegador. Esta interfaz no se conecta con la base de datos ni con un backend, no envía pedidos al negocio y no procesa pagos. Los valores comerciales y la operación deben ser confirmados antes de una puesta en producción.
